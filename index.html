@@ -1205,7 +1205,7 @@ const docHTML=d=>{const c=calc(d),isF=d.kind==='fattura';const qr=Array.from({le
  <div style="display:flex;justify-content:space-between;font:800 18px Outfit,Arial,sans-serif;border-top:2px solid #16190f;padding-top:6px;margin-top:4px"><span>Totale CHF</span><span>${num(c.tot,2)}</span></div></div></div>
  <div style="margin-top:22px;padding-top:10px;border-top:1px solid #e6e9df;font-size:11px;color:#8a907e;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span>EVENT8 Sagl · E28 — Antonio Colucci, Direttore</span><span>${isF?'Grazie per la fiducia':'Restiamo a disposizione'}</span></div></div>`};
 const fileHTML=(title,inner)=>`<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><title>${esc(title)}</title></head><body style="margin:0;padding:24px;background:#eef1e8;font-family:Inter,Arial,sans-serif">${inner}</body></html>`;
-const download=async(name,html)=>{const dl=await cap('downloads');if(!dl){toast('Download non disponibile in questa vista');return}try{await dl.save({filename:name,data:html});toast('File pronto')}catch(e){if(e&&e.code==='declined')return;toast(e&&e.code==='rate_limited'?'Attendi un momento e riprova':'Download non riuscito')}};
+const download=async(name,html)=>{const dl=await cap('downloads');if(!dl){toast('Download non disponibile in questa vista');return}try{await dl.save({filename:name,data:html});toast('File pronto')}catch(e){if(e&&e.code==='declined')return;toast(e&&e.code==='rate_limited'?'Attendi un momento e riprova':e&&e.code==='rejected_extension'?'Formato di file non consentito qui':e&&e.code==='host_unavailable'?'Apri la pagina da browser o computer per scaricare':'Download non riuscito')}};
 const copyTxt=async t=>{try{await navigator.clipboard.writeText(t);toast('Copiato')}catch(e){toast('Copia non consentita qui')}};
 
 /* ---- vista documento ---- */
@@ -1741,7 +1741,7 @@ const regList=role=>{const m=new Map();[...REGS,...ACC.map(a=>({...a,ph:undefine
 
 /* ================= v6: Tonia, biglietto digitale, CRM clienti, visite, menu ================= */
 const OWNER_MAIL='event8.antonio@gmail.com',WA_NUM='41763957950';
-if(!SIG.tel)SIG.tel='+41 76 395 79 50';if(!SIG.web)SIG.web='antonio.event8.ch';if(!SIG.mail)SIG.mail=OWNER_MAIL;
+if(!SIG.tel)SIG.tel='+41 76 395 79 50';if(!SIG.web||SIG.web==='antonio.event8.ch')SIG.web='bizmart24.github.io/event8-app/biglietto';if(!SIG.mail)SIG.mail=OWNER_MAIL;
 Object.assign(ICO,{card:'<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5 16c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M14 10h5M14 13h4"/>',
  qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M17 20h4M20 17v.01"/>',
  pin:'<path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
@@ -1791,9 +1791,9 @@ S.biglietto=()=>{const V=allVisits().slice(0,8);return head('Biglietto da visita
   <a class="btn alt" href="https://wa.me/?text=${encodeURIComponent(waTxt())}" target="_blank" rel="noopener">${si('social')} Invia il biglietto su WhatsApp</a>
   <a class="btn alt" href="mailto:${esc(SIG.mail)}">${si('mail')} Scrivi una email</a>
   <button class="btn alt" data-bzfull>${si('qr')} QR a schermo intero</button>
-  <button class="btn alt" data-bzvcf>${si('dl')} Scarica contatto (.vcf)</button>
+  <a class="btn alt" href="${VCFURL}" target="_blank" rel="noopener">${si('users')} Salva in rubrica</a>
   <button class="btn alt" data-bzhtml>${si('dl')} Scarica biglietto</button></div>
-  <p class="note" style="margin:10px 0 0">Chi inquadra il QR apre il <a href="${BIZURL}" target="_blank" rel="noopener">biglietto digitale online</a>, dove può scrivere su WhatsApp, chiamare, mandare una email, salvare e condividere il contatto. Il file .vcf contiene il contatto completo di Antonio (nome, ruolo, WhatsApp, email${SIG.web?', sito':''}${SIG.ind?', indirizzo':''}). Sito e indirizzo si aggiungono da “Modifica dati”.</p></div>
+  <p class="note" style="margin:10px 0 0">Chi inquadra il QR apre il <a href="${BIZURL}" target="_blank" rel="noopener">biglietto digitale online</a>, dove può scrivere su WhatsApp, chiamare, mandare una email, salvare e condividere il contatto. “Salva in rubrica” apre il contatto completo di Antonio direttamente nella rubrica del telefono (nome, ruolo, WhatsApp, email${SIG.web?', sito':''}${SIG.ind?', indirizzo':''}). Sito e indirizzo si aggiungono da “Modifica dati”.</p></div>
   <div class="box"><h3>${si('pin')} Visite registrate</h3><p class="note" style="margin-top:0">Quando sei da un cliente, registra la visita: Tonia salva ora, posizione e dispositivo e apre la scheda del cliente.</p><button class="btn g" data-checkin="">${si('pin')} Registra visita adesso</button>
   <div class="tl2" style="margin-top:10px">${V.map(v=>`<div><span class="dd ok">${new Date(v.t).toLocaleDateString('it-CH',{day:'numeric',month:'short'})}</span><span><button class="lnk" data-cli="${esc(v.cid)}">${esc(v.nome)}</button><br><span class="note">${new Date(v.t).toLocaleTimeString('it-CH',{hour:'2-digit',minute:'2-digit'})}${v.dev?' · '+esc(v.dev.os+' · '+v.dev.br):''}${v.lat?' · posizione salvata':''}</span></span></div>`).join('')||'<p class="note">Nessuna visita ancora.</p>'}</div></div></div></div>`};
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
@@ -1949,12 +1949,12 @@ document.addEventListener('change',async e=>{const t=e.target;
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.phopen!==undefined)openPhotos();else if(b.dataset.phdel){await setPhoto(b.dataset.phdel,'');openPhotos();toast('Foto tolta')}});
 
 /* ================= v7: biglietto online + pulsante E28 ================= */
-const BIZURL='https://antonio.event8.ch';
+const BIZURL='https://bizmart24.github.io/event8-app/biglietto/',VCFURL=BIZURL+'antonio-colucci-e28.vcf';
 const bizBack2=()=>`<div class="bz-b"><div class="bz-qr">${qrSVG(BIZURL)}</div><span>Inquadra per aprire il biglietto digitale</span></div>`;
 const bzOvHTML=()=>`<div class="bzo-in"><button class="x" data-bzx aria-label="Chiudi">×</button>
  <button class="bz" id="bzCard2" aria-label="Gira il biglietto"><div class="bz-in">${bizFront()}${bizBack2()}</div></button><p class="note" style="text-align:center;margin:8px 0 14px">Tocca il biglietto per vedere il QR da far inquadrare</p>
  <div class="bzo-acts"><a class="wap" href="https://wa.me/${WA_NUM}" target="_blank" rel="noopener">${si('wa')}WhatsApp</a><a href="tel:${SIG.tel.replace(/\s/g,'')}">${si('phone')}Chiama</a><a href="mailto:${esc(SIG.mail)}">${si('mail')}Email</a>
- <button data-bzvcf>${si('users')}Salva contatto</button><button data-bzcopy>${si('copy')}Copia contatto</button><a href="https://wa.me/?text=${encodeURIComponent(waTxt()+'\nBiglietto digitale: '+BIZURL)}" target="_blank" rel="noopener">${si('social')}Condividi</a></div>
+ <a href="${VCFURL}" target="_blank" rel="noopener">${si('users')}Salva contatto</a><button data-bzcopy>${si('copy')}Copia contatto</button><a href="https://wa.me/?text=${encodeURIComponent(waTxt()+'\nBiglietto digitale: '+BIZURL)}" target="_blank" rel="noopener">${si('social')}Condividi</a></div>
  <div class="bzo-list"><div>${si('wa')}<span><small>WhatsApp e telefono</small><b>${esc(SIG.tel)}</b></span></div><div>${si('mail')}<span><small>Email</small><b>${esc(SIG.mail)}</b></span></div>${SIG.web?`<div>${si('globe')}<span><small>Sito</small><b>${esc(SIG.web)}</b></span></div>`:''}${SIG.ind?`<div>${si('pin')}<span><small>Indirizzo</small><b>${esc(SIG.ind)}</b></span></div>`:''}<div>${si('qr')}<span><small>Biglietto online</small><a href="${BIZURL}" target="_blank" rel="noopener">Apri la pagina pubblica</a></span></div></div></div>`;
 const bzMount=()=>{if($('e28Btn'))return;const b=document.createElement('button');b.id='e28Btn';b.setAttribute('aria-label','Biglietto da visita digitale di E28');b.innerHTML=`<span class="e28glow"></span><span class="e28core"><img src="${LOGO()}" alt=""></span>`;document.body.appendChild(b);
  const o=document.createElement('div');o.id='bzOv';o.hidden=true;o.setAttribute('role','dialog');o.setAttribute('aria-label','Biglietto da visita digitale');document.body.appendChild(o)};
