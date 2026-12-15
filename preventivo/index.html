@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preventivo piattaforma E28</title>
+<meta name="claude:search" content="Preventivo interattivo di Bizmart per una piattaforma digitale su misura: app clienti e gestionale interno per un distributore food and beverage. Contiene un video dimostrativo animato con le schermate reali, due pacchetti (Base e Completa) a confronto, confronto con i prezzi di mercato svizzeri e il risparmio, configuratore delle opzioni, tempi di realizzazione, condizioni e modulo di accettazione con firma.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b0f1c);--ink:light-dark(#1d2233,#e8edf6);--mut:light-dark(#5b6378,#9aa4ba);
+--line:light-dark(#e3e7ef,#222a3f);--card:light-dark(#f5f7fb,#131a2c);--navy:#151a2b;
+--teal:#14c79b;--blue:#1d8fe8;--grad:linear-gradient(110deg,#14d39a,#1d8fe8);--acc:light-dark(#0b8f73,#3fe0b4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.f{font-family:Outfit,Inter,system-ui,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5vw,52px);font-weight:700}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:700;margin-bottom:10px}
+h3{font-size:21px;font-weight:600}
+p{margin:0 0 12px}
+a{color:var(--acc)}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--mut);max-width:64ch}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+button,.btn{font:600 16px Inter,sans-serif;min-height:44px;padding:10px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn.pri{background:var(--grad);color:#04121f;border:0}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* top bar */
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:16px;padding:8px max(5vw,16px)}
+.plate{background:#fff;border-radius:10px;padding:4px 8px;display:flex;align-items:center;gap:8px;flex:none}
+.plate img{height:46px;display:block}
+nav.scroll{display:flex;gap:4px;flex:1;white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:10px 10px;border-radius:10px}
+nav a:hover{background:var(--card)}
+
+/* hero */
+.hero{background:var(--navy);color:#eef3fb;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:auto -10% -40% 40%;height:90%;background:radial-gradient(closest-side,#14d39a55,transparent);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:-30% 45% auto -10%;height:80%;background:radial-gradient(closest-side,#1d8fe844,transparent);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.meta{display:flex;flex-wrap:wrap;gap:6px 22px;color:#aeb8cc;font-size:15px;margin-bottom:18px}
+.meta b{color:#fff;font-weight:600}
+.htop{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end;margin-bottom:24px}
+.hero h1{font-size:clamp(30px,4.2vw,46px)}
+.hero h1{color:#fff}
+.hero .lead{color:#c4cde0}
+.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pq{border:1px solid #ffffff26;border-radius:16px;padding:14px 16px;background:#ffffff0d}
+.pq.on{border-color:var(--teal);background:#14c79b1a}
+.pq small{display:block;color:#aeb8cc;font-size:14px}
+.pq b{font:700 28px Outfit,sans-serif;color:#fff;display:block;margin-top:2px}
+.pq span{color:#c4cde0;font-size:15px}
+.hbtn{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.hero .btn:not(.pri){background:#ffffff12;color:#fff;border-color:#ffffff30}
+@media(max-width:860px){.htop{grid-template-columns:1fr}}
+
+/* player */
+.pw{container-type:inline-size;border-radius:20px;overflow:hidden;background:#0a0e19;box-shadow:0 30px 80px #0008;border:1px solid #ffffff1c}
+.stage{position:relative;aspect-ratio:16/9;overflow:hidden;background:radial-gradient(120% 120% at 80% 100%,#103a4a,#0a0e19 60%);color:#fff;cursor:pointer}
+.sc{position:absolute;inset:0;opacity:0;transition:opacity .6s;display:grid;place-items:center}
+.sc.on{opacity:1}
+.lap{width:74%;position:relative;transform:translateY(-3%)}
+.lap .scr{background:#05070d;border-radius:1.4cqw 1.4cqw 0 0;padding:1.1cqw 1.1cqw .9cqw;border:1px solid #2b3350}
+.lap .scr div{aspect-ratio:1280/780;overflow:hidden;border-radius:.4cqw;background:#fff}
+.lap img,.ph img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.lap .base{height:1.4cqw;background:linear-gradient(#c9cfdb,#8a93a8);border-radius:0 0 1.6cqw 1.6cqw;margin:0 -6%}
+.mob{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:4cqw;width:84%}
+.ph{height:46cqw;aspect-ratio:390/780;background:#05070d;border-radius:4.2cqw;padding:1cqw;border:1px solid #3a4360;margin:0 auto;box-shadow:0 2cqw 5cqw #0009}
+.ph div{width:100%;height:100%;border-radius:3.4cqw;overflow:hidden;background:#fff}
+.mt h4{font:700 4cqw/1.05 Outfit,sans-serif;margin:0 0 1.6cqw}
+.mt ul{margin:0;padding:0;list-style:none;font-size:1.9cqw;line-height:1.45;color:#d5ddeb}
+.mt li{padding-left:2.6cqw;position:relative;margin-bottom:.8cqw}
+.mt li::before{content:"";position:absolute;left:0;top:.75cqw;width:1.2cqw;height:1.2cqw;border-radius:50%;background:var(--grad)}
+.sc.on .zoom{animation:kb var(--d,7s) linear both}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.13)}}
+.chip{position:absolute;top:2.4cqw;left:2.4cqw;display:flex;gap:1cqw;align-items:center;z-index:3}
+.chip span{font:600 1.6cqw Inter,sans-serif;padding:.6cqw 1.3cqw;border-radius:99px;background:#ffffff1f;color:#fff;backdrop-filter:blur(6px)}
+.chip span.pk{background:var(--grad);color:#04121f}
+.sub{position:absolute;left:6%;right:6%;bottom:2.6cqw;z-index:3;text-align:center;font:500 1.9cqw/1.4 Inter,sans-serif}
+.sub span{background:#060912d9;padding:.5cqw 1.2cqw;border-radius:.8cqw;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.intro{text-align:center;padding:0 8%}
+.intro .plate{display:inline-flex;padding:1cqw 2cqw;border-radius:1.6cqw;margin-bottom:2.4cqw}
+.intro .plate img{height:13cqw}
+.intro h4{font:700 4.4cqw/1.08 Outfit,sans-serif;margin:0 0 1.2cqw}
+.intro p{font-size:2.1cqw;color:#c4cde0;margin:0}
+.sc.on .rise{animation:rise .9s both}
+@keyframes rise{from{opacity:0;transform:translateY(3cqw)}to{opacity:1;transform:none}}
+.big{position:absolute;inset:0;display:grid;place-items:center;z-index:5;background:#0005;transition:opacity .3s}
+.big b{width:13cqw;height:13cqw;min-width:64px;min-height:64px;border-radius:50%;background:var(--grad);display:grid;place-items:center;box-shadow:0 0 0 1.4cqw #14d39a33}
+.big svg{width:40%;height:40%;fill:#04121f}
+.pw.play .big{opacity:0;pointer-events:none}
+.ctl{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#0a0e19;color:#fff;flex-wrap:wrap}
+.ctl button{background:transparent;border:0;color:#fff;padding:8px;min-width:44px}
+.ctl button[aria-pressed=false]{opacity:.5}
+.bar{flex:1 1 160px;display:flex;gap:3px;height:44px;align-items:center;cursor:pointer}
+.bar i{flex:1;height:6px;background:#ffffff26;border-radius:3px;overflow:hidden;display:block}
+.bar i b{display:block;height:100%;width:0;background:var(--grad)}
+.tm{font:500 14px Inter,sans-serif;color:#aeb8cc;min-width:88px;text-align:center}
+.chs{display:flex;gap:8px;padding:12px;background:#0d1322;overflow-x:auto;scroll-snap-type:x mandatory}
+.chs button{flex:none;scroll-snap-align:start;width:150px;padding:6px;background:#141b2e;border:1px solid #232c45;border-radius:12px;color:#d5ddeb;flex-direction:column;align-items:stretch;gap:6px;font:500 13px/1.3 Inter,sans-serif;text-align:left}
+.chs button.on{border-color:var(--teal);background:#14c79b1f;color:#fff}
+.chs img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:7px;display:block;background:#fff}
+.chs .ib{aspect-ratio:16/10;border-radius:7px;background:var(--grad);display:grid;place-items:center}
+.chs .ib img{width:36%;height:auto;aspect-ratio:auto;background:none}
+.note{font-size:14px;color:#aeb8cc;margin-top:10px}
+@container (max-width:600px){
+ .stage{aspect-ratio:4/5}
+ .lap{width:92%}
+ .mob{grid-template-columns:1fr;width:90%;justify-items:center;gap:3cqw}
+ .ph{height:96cqw}
+ .mt{display:none}
+ .sub{font-size:3.6cqw;bottom:3cqw}
+ .chip span{font-size:3.2cqw}
+ .intro .plate img{height:24cqw}.intro h4{font-size:7.6cqw}.intro p{font-size:4cqw}
+}
+:fullscreen .stage{aspect-ratio:auto;height:calc(100vh - 60px)}
+:fullscreen .chs{display:none}
+
+/* pillars */
+.pill{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:26px}
+.pill div{border-top:3px solid var(--teal);padding-top:14px}
+.pill div:nth-child(2){border-color:var(--blue)}
+.pill div:nth-child(3){border-color:var(--ink)}
+.pill h3{margin-bottom:8px}
+.pill p{color:var(--mut)}
+@media(max-width:760px){.pill{grid-template-columns:1fr}}
+
+/* packages */
+.alt{background:var(--card)}
+.pk2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
+.pkg{background:var(--bg);border:2px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;position:relative}
+.pkg.full{border-color:var(--teal);box-shadow:0 20px 50px -20px #14c79b66}
+.pkg.sel{outline:3px solid var(--blue);outline-offset:3px}
+.tag{position:absolute;top:-14px;right:22px;background:var(--grad);color:#04121f;font:700 14px Inter,sans-serif;padding:5px 12px;border-radius:99px}
+.pkg h3{font-size:28px}
+.pkg .who{color:var(--mut);margin:6px 0 18px}
+.amt{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.amt b{font:800 clamp(36px,5vw,48px)/1 Outfit,sans-serif}
+.amt span{color:var(--mut)}
+.amt .m{flex-basis:auto;font:700 26px Outfit,sans-serif;color:var(--acc)}
+.pkg ul{list-style:none;padding:0;margin:0 0 20px;flex:1}
+.pkg li{display:flex;gap:10px;padding:6px 0}
+.pkg li svg{color:var(--acc);margin-top:3px}
+.pkg .tot{font-size:15px;color:var(--mut);margin-bottom:14px}
+@media(max-width:760px){.pk2{grid-template-columns:1fr}}
+
+.mk .kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.kp div{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--card)}
+.kp div.hl{background:var(--navy);color:#fff;border-color:var(--teal)}
+.kp small{display:block;font-size:14px;color:var(--mut)}.kp .hl small,.kp .hl span{color:#c4cde0}
+.kp b{display:block;font:800 clamp(24px,2.6vw,32px)/1.1 Outfit,sans-serif;margin:6px 0 4px}
+.kp .hl b{color:#3fe0b4}.kp span{font-size:14px;color:var(--mut)}
+@media(max-width:900px){.mk .kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mr .r{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) minmax(0,150px);gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.mr .r small{display:block;color:var(--mut);font-size:14px}
+.mr .t{position:relative;height:16px;background:var(--card);border-radius:8px}
+.mr .t i{position:absolute;top:0;bottom:0;border-radius:8px;background:linear-gradient(90deg,#1d8fe855,#1d8fe8)}
+.mr .t em{position:absolute;top:-4px;bottom:-4px;width:4px;border-radius:2px;background:var(--teal)}
+.mr .v{text-align:right;font-weight:600;font-size:15px}
+.mr .tt{border-bottom:0;font-family:Outfit,sans-serif;font-size:18px}
+@media(max-width:700px){.mr .r{grid-template-columns:1fr auto;gap:6px 10px}.mr .t{grid-column:1/-1;grid-row:2}}
+.s360{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 28px}
+.s360 div{border-top:3px solid var(--teal);padding-top:12px}
+.s360 b{display:block;font:600 18px Outfit,sans-serif;margin-bottom:4px}
+.s360 p{color:var(--mut);margin:0;font-size:15px}
+@media(max-width:860px){.s360{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.s360{grid-template-columns:1fr}}
+.kp{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media(max-width:760px){.kp{grid-template-columns:1fr!important}}
+.ic{vertical-align:-4px;margin-right:6px}.ic.y{color:var(--acc)}.ic.l{color:#d99a00}.ic.n{color:var(--mut);opacity:.7}
+.cmp td{line-height:1.4}.cmp td.sv{color:var(--acc);font-size:17px}.cmp td.y,.cmp td.l,.cmp td.n{font-weight:500}
+.cmp td.y{color:var(--ink)}.cmp td.n{color:var(--mut)}.cmp td.l{color:var(--ink)}
+.cmp td .k{display:inline-flex;align-items:flex-start;gap:0}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--mut)}
+.sb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin:24px 0 8px}
+.sb>div{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--card)}
+.sb h3{font-size:17px;margin-bottom:10px}
+.sb p{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin:8px 0 4px}
+.sb p b{color:var(--ink);font-weight:600}
+.sb .bt{display:flex;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.sb .bt i{display:block;height:100%}.sb .bt .y{background:var(--teal)}.sb .bt .l{background:#f0b429}
+.pkg .no li svg{color:var(--mut)}.pkg .no li{color:var(--mut)}
+.pkg h4{font:600 15px Inter,sans-serif;margin:4px 0 2px;color:var(--mut)}
+.sav b{font-size:24px!important}
+/* matrix */
+.mx-h{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:20px 0 12px}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{border:0;background:transparent;min-height:40px;padding:8px 14px;border-radius:9px;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 4px #0002}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font:600 15px Outfit,sans-serif;position:sticky;top:70px;background:var(--bg);z-index:2}
+tr.g td{font:700 17px Outfit,sans-serif;padding-top:24px;color:var(--acc);border-bottom:2px solid var(--line)}
+td.y{color:var(--acc);font-weight:600}
+td.n{color:var(--mut)}
+td:nth-child(2),td:nth-child(3),th:nth-child(2),th:nth-child(3){width:30%}
+@media(max-width:600px){thead th{top:0;position:static}td:nth-child(2),td:nth-child(3){width:auto}
+ .mx td:first-child{font-weight:600;padding-top:12px}.mx tr.g td::before{display:none}.mx tr.g td{padding-inline-start:0}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut);font-weight:500}.stack td:empty{display:none}.stack tr{border-bottom:1px solid var(--line)}.stack td:first-child{padding-inline-start:0}.stack td:first-child::before{display:none}}
+
+/* configurator */
+.cfg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;margin-top:22px;align-items:start}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:var(--bg);cursor:pointer}
+.opt input{width:22px;height:22px;margin-top:2px;accent-color:var(--teal);flex:none}
+.opt b{display:block}
+.opt small{color:var(--mut);font-size:14px;display:block}
+.opt em{font-style:normal;font-weight:600;color:var(--acc);margin-left:auto;text-align:right;flex:none;max-width:40%}
+@media(max-width:600px){.opt{flex-wrap:wrap}.opt>span{flex:1}.opt em{flex-basis:100%;max-width:none;text-align:left;margin-left:34px}}
+.rng{padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.rng input{width:100%;accent-color:var(--teal);height:32px}
+.sum{position:sticky;top:76px;background:var(--navy);color:#eef3fb;border-radius:20px;padding:24px}
+.sum h3{color:#fff;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #ffffff1c}
+.row span{color:#aeb8cc}
+.row b{font-weight:600;text-align:right}
+.row.t b{font:800 30px Outfit,sans-serif;color:#fff}
+.sav{margin-top:18px;background:#14c79b1f;border:1px solid #14c79b66;border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:baseline}
+.sav p{grid-column:1/-1;margin:0 0 4px;color:#c4cde0;font-size:15px}
+.sav b{font:800 26px Outfit,sans-serif;color:#3fe0b4}.sav span{color:#c4cde0;font-size:15px}
+.bars{margin-top:20px}
+.bars p{font-size:14px;color:#aeb8cc;margin:0 0 4px}
+.br{display:flex;height:30px;border-radius:8px;overflow:hidden;background:#ffffff14;margin-bottom:12px}
+.br i{display:block;height:100%}
+.br .s{background:#1d8fe8}.br .c{background:#14d39a}.br .x{background:#f3c74d}
+.lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:#c4cde0}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+@media(max-width:860px){.cfg{grid-template-columns:1fr}.sum{position:static}}
+
+/* timeline */
+.tl{display:grid;gap:10px;margin-top:22px}
+.st{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;align-items:center}
+.st h3{font-size:17px}
+.st small{color:var(--mut);font-size:14px;display:block}
+.trk{position:relative;height:40px;background:var(--card);border-radius:10px}
+.trk i{position:absolute;top:0;bottom:0;border-radius:10px;background:var(--grad);display:flex;align-items:center;padding:0 10px;font:600 14px Inter,sans-serif;color:#04121f;white-space:nowrap;transition:left .5s,width .5s}
+.wk{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;color:var(--mut);font-size:13px}
+.wk div{display:flex;justify-content:space-between}
+@media(max-width:640px){.st,.wk{grid-template-columns:1fr;gap:4px}.wk>span{display:none}}
+
+/* terms */
+.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 36px;margin-top:20px}
+.terms div{padding:14px 0;border-bottom:1px solid var(--line)}
+.terms b{display:block;font-family:Outfit,sans-serif;font-size:18px;margin-bottom:2px}
+.terms p{color:var(--mut);margin:0}
+@media(max-width:760px){.terms{grid-template-columns:1fr}}
+
+/* accept */
+.acc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:22px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+input[type=text],input[type=date],select{width:100%;font:16px Inter,sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:46px}
+.fl{margin-bottom:14px}
+.radios{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.radios label{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;gap:10px;align-items:center;cursor:pointer;background:var(--bg);font-weight:500}
+.radios input{accent-color:var(--teal);width:20px;height:20px}
+canvas{width:100%;height:160px;border:1px dashed var(--mut);border-radius:14px;background:#fff;touch-action:none;display:block}
+.chk{display:flex;gap:10px;font-weight:500;align-items:flex-start}
+.chk input{width:22px;height:22px;accent-color:var(--teal);flex:none}
+.out{border:2px solid var(--teal);border-radius:18px;padding:20px;background:var(--bg)}
+.out pre{white-space:pre-wrap;font:14px/1.6 Inter,sans-serif;margin:0 0 14px;background:var(--card);padding:14px;border-radius:12px}
+.out img{max-width:240px;background:#fff;border-radius:8px;display:block;margin-bottom:12px}
+.hint{color:var(--mut);font-size:14px}
+@media(max-width:860px){.acc{grid-template-columns:1fr}}
+
+footer{background:var(--navy);color:#aeb8cc;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+footer b{color:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{header.top,.ctl,.chs,.cfg .opt,nav{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="ok" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="no" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="hf" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></symbol>
+<symbol id="pl" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pa" viewBox="0 0 24 24"><path d="M7 4h3v16H7zM14 4h3v16h-3z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pv" viewBox="0 0 24 24"><path d="M19 20 9 12l10-8v16zM5 19V5"/></symbol>
+<symbol id="nx" viewBox="0 0 24 24"><path d="m5 4 10 8-10 8V4zM19 5v14"/></symbol>
+<symbol id="vo" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
+<symbol id="fs" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></symbol>
+<symbol id="ex" viewBox="0 0 24 24"><path d="M14 3h7v7M21 3l-9 9M19 14v6H4V5h6"/></symbol>
+</svg>
+
+<header class="top"><div class="wrap">
+ <a class="plate" href="#top" aria-label="Bizmart Digital Solution"><img src="img/logo.webp" alt="Bizmart Digital Solution"></a>
+ <nav class="scroll" aria-label="Sezioni">
+  <a href="#video">Video</a><a href="#proposte">Proposte</a><a href="#mercato">Mercato</a><a href="#confronto">Confronto</a><a href="#costi">Costi</a><a href="#tempi">Tempi</a><a href="#condizioni">Condizioni</a><a href="#accetta">Accettazione</a>
+ </nav>
+</div></header>
+
+<section class="band hero" id="top"><div class="wrap">
+ <div class="meta"><span>Preventivo <b>n. BZ-2026-E8-01</b></span><span>Data <b>15.12.2026</b></span><span>Valido fino al <b>14.01.2027</b></span><span>Per <b>EVENT8 Sagl</b>, alla c.a. di Antonio Colucci, Direttore</span></div>
+ <div class="htop">
+  <div>
+   <h1>Piattaforma E28 su misura: app clienti e gestionale in un unico posto</h1>
+   <p class="lead" style="margin-top:14px">Sviluppo dedicato a EVENT8 Sagl per digitalizzare vendite, fornitori, magazzino, contabilità e marketing di E28. Due livelli tra cui scegliere, con la piattaforma già visibile in anteprima.</p>
+  </div>
+  <div>
+   <div class="prices">
+    <div class="pq"><small>Proposta Base</small><b>CHF 2'690</b><span>+ CHF 369 al mese</span></div>
+    <div class="pq on"><small>Proposta Completa</small><b>CHF 4'999</b><span>+ CHF 789 al mese</span></div>
+   </div>
+   <div class="hbtn"><a class="btn pri" href="https://bizmart24.github.io/event8-app/"><svg class="i"><use href="#ex"/></svg>Apri la preview live</a><a class="btn" href="#proposte">Vedi le proposte</a></div>
+  </div>
+ </div>
+
+ <div class="pw" id="video">
+  <div class="stage" id="stage" role="region" aria-label="Video delle funzionalità"></div>
+  <div class="ctl">
+   <button id="bPrev" aria-label="Scena precedente"><svg class="i"><use href="#pv"/></svg></button>
+   <button id="bPlay" aria-label="Riproduci"><svg class="i"><use href="#pl"/></svg></button>
+   <button id="bNext" aria-label="Scena successiva"><svg class="i"><use href="#nx"/></svg></button>
+   <div class="bar" id="bar" aria-label="Avanzamento"></div>
+   <span class="tm" id="tm">0:00 / 0:00</span>
+   <button id="bVoice" aria-pressed="true" aria-label="Voce narrante"><svg class="i"><use href="#vo"/></svg></button>
+   <button id="bFs" aria-label="Schermo intero"><svg class="i"><use href="#fs"/></svg></button>
+  </div>
+  <div class="chs" id="chs"></div>
+ </div>
+ <p class="note">Il video usa le schermate reali del prototipo E28 con dati di esempio. Su ogni scena è indicato in quale proposta è inclusa la funzione. La voce narrante dipende dal browser.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <h2>Un solo sistema al posto di fogli, email e telefonate</h2>
+ <p class="lead">Oggi gli ordini dei clienti, i listini dei sette fornitori, le fatture e le promozioni vivono in strumenti separati. La piattaforma li riunisce: il cliente ordina da tutti i fornitori con un carrello solo, E28 vede tutto in tempo reale e chiude il mese con contabilità e report già pronti.</p>
+ <div class="pill">
+  <div><h3>App clienti E28</h3><p>Catalogo unico multi-fornitore, carrello, riordino in un tocco, promozioni, ordini, fatture e scadenze. Con il marchio E28 su app.event8.ch, installabile su telefono.</p></div>
+  <div><h3>Gestionale interno</h3><p>Ordini, preventivi, fatture con QR-fattura, clienti, fornitori, magazzino, contabilità, marketing e report. Accesso riservato con codice.</p></div>
+  <div><h3>Bizmart al vostro fianco</h3><p>Sviluppo su misura, hosting, backup, aggiornamenti, formazione e supporto continuativo. Un solo interlocutore per tutta la parte digitale.</p></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="proposte"><div class="wrap">
+ <h2>Due proposte, due livelli di crescita</h2>
+ <p class="lead">La Base porta online catalogo, ordini e fatture con le funzioni essenziali. La Completa digitalizza E28 a 360 gradi, con intelligenza artificiale, contabilità, marketing e supporto immediato e personalizzato.</p>
+ <div class="pk2" id="pk2"></div>
+</div></section>
+
+<section class="band mk" id="mercato"><div class="wrap">
+ <h2>Su misura, a una frazione del prezzo di mercato</h2>
+ <p class="lead">Ogni modulo della piattaforma, commissionato a un'agenzia svizzera (CHF 150-200 all'ora), costa da solo più dell'intero setup Bizmart: con la Completa risparmiate oltre CHF 78'000 sullo sviluppo e almeno CHF 246 ogni mese. E il servizio mensile riunisce in un solo canone ciò che altrimenti si paga a cinque fornitori diversi.</p>
+ <div class="kp">
+  <div class="hl"><small>Risparmio sullo sviluppo</small><b id="kpU">oltre CHF 78'000</b><span id="kpUs">oltre il 90% in meno rispetto ai prezzi minimi di mercato</span></div>
+  <div class="hl"><small>Risparmio sul servizio mensile</small><b id="kpM">almeno CHF 246 al mese</b><span id="kpMs">rispetto a cinque fornitori separati</span></div>
+  <div><small>Interlocutori</small><b>1 invece di 5</b><span>sviluppo, hosting, software contabile, consulenza, assistenza</span></div>
+ </div>
+ <h3 style="margin:34px 0 10px">Modulo per modulo</h3>
+ <div class="table-w"><table class="stack cmp"><thead><tr><th>Modulo</th><th>Sul mercato</th><th>Base</th><th>Completa</th></tr></thead><tbody id="mr"></tbody></table></div>
+ <h3 style="margin:34px 0 10px">Ogni mese, in un solo canone</h3>
+ <div class="table-w"><table class="stack cmp"><thead><tr><th>Voce</th><th>Sul mercato, al mese</th><th>Base</th><th>Completa</th></tr></thead><tbody id="mm"></tbody></table></div>
+ <h3 style="margin:34px 0 12px">Supporto a 360 gradi, su tutti i fronti</h3>
+ <div class="s360" id="s360"></div>
+ <p class="hint" style="margin-top:18px">Prezzi di mercato indicativi, IVA esclusa, dal minimo della forbice. Fonti: <a href="https://slonge-solutions.pages.dev/en/blog/web-app-costs-switzerland">costi web app in Svizzera</a> (tariffe CHF 120-250/h, portali clienti da CHF 25'000), <a href="https://devedis.ch/en/what-does-an-app-cost">devedis.ch</a> (manutenzione 5-10% annuo, funzioni IA 5-15 giorni di lavoro), <a href="https://www.bexio.com/de-CH/pakete-preise-2026">listino bexio 2026</a>.</p>
+</div></section>
+
+<section class="band" id="confronto"><div class="wrap">
+ <h2>Base o Completa: cosa cambia davvero</h2>
+ <p class="lead">La Base mette online catalogo, ordini e fatture. La Completa aggiunge tutto ciò che fa crescere E28: intelligenza artificiale, contabilità, marketing, CRM, portale fornitori e supporto immediato.</p>
+ <div class="sb" id="sb"></div>
+ <div class="mx-h">
+  <div class="lgd"><span><svg class="i ic y"><use href="#ok"/></svg>Incluso</span><span><svg class="i ic l"><use href="#hf"/></svg>Versione ridotta</span><span><svg class="i ic n"><use href="#no"/></svg>Non incluso</span></div>
+  <div class="seg" role="group" aria-label="Filtro"><button id="fAll" aria-pressed="true">Tutte le funzioni</button><button id="fDiff" aria-pressed="false">Solo le differenze</button></div>
+ </div>
+ <table class="stack mx cmp"><thead><tr><th>Funzione</th><th>Base</th><th>Completa</th></tr></thead><tbody id="mx"></tbody></table>
+</div></section>
+
+<section class="band alt" id="costi"><div class="wrap">
+ <h2>Componi la tua soluzione</h2>
+ <p class="lead">Scegli la proposta e aggiungi le opzioni che servono. Il riepilogo si aggiorna subito, IVA esclusa.</p>
+ <div class="cfg">
+  <div>
+   <div class="seg" role="group" aria-label="Proposta" style="margin-bottom:14px"><button id="cBase" aria-pressed="false">Base</button><button id="cFull" aria-pressed="true">Completa</button></div>
+   <div id="opts"></div>
+   <div class="rng"><label for="hrs">Ore di sviluppo extra una tantum: <span id="hrsV">0</span></label><input id="hrs" type="range" min="0" max="60" step="5" value="0"><small class="hint">CHF 110 all'ora, per funzioni nuove oltre a quanto descritto.</small></div>
+  </div>
+  <aside class="sum" aria-live="polite">
+   <h3 id="sT">Proposta Completa</h3>
+   <div class="row"><span>Una tantum (setup e opzioni)</span><b id="sU"></b></div>
+   <div class="row"><span>Canone mensile</span><b id="sM"></b></div>
+   <div class="row"><span>Durata minima</span><b>24 mesi</b></div>
+   <div class="sav" id="sav"></div>
+  </aside>
+ </div>
+</div></section>
+
+<section class="band" id="tempi"><div class="wrap">
+ <h2>Online in <span id="wkT">8</span> settimane dalla firma</h2>
+ <p class="lead">Le fasi del progetto per la proposta selezionata. Il canone mensile parte solo dal go-live.</p>
+ <div class="tl" id="tl"></div>
+</div></section>
+
+<section class="band alt" id="condizioni"><div class="wrap">
+ <h2>Condizioni dell'offerta</h2>
+ <div class="terms" id="terms"></div>
+</div></section>
+
+<section class="band" id="accetta"><div class="wrap">
+ <h2>Accettazione della proposta</h2>
+ <p class="lead">Compilate e firmate qui sotto: si genera il testo di conferma da copiare e inviare a Bizmart via email o WhatsApp.</p>
+ <div class="acc">
+  <form id="fAcc" novalidate>
+   <div class="fl"><label for="aN">Nome e cognome</label><input id="aN" type="text" value="Antonio Colucci" autocomplete="name"></div>
+   <div class="fl"><label for="aR">Ruolo e società</label><input id="aR" type="text" value="Direttore, EVENT8 Sagl"></div>
+   <div class="fl"><label>Proposta scelta</label><div class="radios"><label><input type="radio" name="aP" value="b" id="aPb">Base</label><label><input type="radio" name="aP" value="f" id="aPf" checked>Completa</label></div></div>
+   <div class="fl"><label for="aD">Data</label><input id="aD" type="date"></div>
+   <div class="fl"><label for="sig">Firma</label><canvas id="sig" aria-label="Spazio per la firma"></canvas><button type="button" id="sigC" style="margin-top:8px">Cancella firma</button></div>
+   <div class="fl"><label class="chk"><input type="checkbox" id="aOk">Accetto le condizioni dell'offerta BZ-2026-E8-01, inclusa la durata minima di 24 mesi.</label></div>
+   <button class="btn pri" type="submit">Genera conferma</button>
+   <p class="hint" id="aErr" style="margin-top:10px"></p>
+  </form>
+  <div id="aOut"><div class="out"><h3 style="margin-bottom:8px">Riepilogo della scelta</h3><p class="hint">Dopo la firma qui comparirà il testo di conferma con il riepilogo economico, pronto da copiare.</p><div id="aPrev"></div></div></div>
+ </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+ <div class="plate"><img src="img/logo.webp" alt="Bizmart Digital Solution" style="height:64px"></div>
+ <div><b>Bizmart Digital Solution</b><br>Ditta Individuale Alma di Luca Iannattone<br>Via S. Gottardo 40, 6598 Tenero</div>
+ <div>Preventivo BZ-2026-E8-01 · 15.12.2026<br>Preview piattaforma: <a href="https://bizmart24.github.io/event8-app/" style="color:#3fe0b4">bizmart24.github.io/event8-app</a></div>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const chf=n=>"CHF "+Math.round(n).toLocaleString('de-CH').replace(/’/g,"'");
+const P={b:{n:'Base',setup:2690,m:369},f:{n:'Completa',setup:4999,m:789}};
+
+/* ---------- video ---------- */
+const S=[
+{t:'i',ch:'Introduzione',h:'La piattaforma E28',p:'App clienti e gestionale su misura per EVENT8 Sagl',v:"Bizmart presenta la piattaforma digitale su misura per E28: un'app per i clienti e un gestionale interno, tutto in un unico posto."},
+{t:'m',img:'m-home',ch:'App clienti: home',pk:'Base e Completa',h:'Tutti i fornitori, un solo ordine',b:['Ristoranti, bar e hotel ordinano da sette fornitori','Consegna in 24-48 ore in Ticino','Fattura unica a fine mese'],v:"Il cliente entra nell'app E28 e ordina da tutti i fornitori con un solo carrello, una sola consegna e una sola fattura."},
+{t:'m',img:'m-catalogo',ch:'Catalogo unico',pk:'Base e Completa',h:'Catalogo multi-fornitore',b:['Ricerca per prodotto, formato o fornitore','Filtri e preferiti','Prezzi in CHF, con EUR indicativo'],v:"Il catalogo riunisce Zuegg, San Benedetto, Pivetti, Prime Drinks, SD Food, Saquella e Menu, con ricerca, filtri e preferiti."},
+{t:'m',img:'m-promo',ch:'Promozioni',pk:'Promo dinamiche: Completa',h:'Promo sempre in vetrina',b:['Sconti e offerte per fornitore','Scadenza chiara e accesso diretto ai prodotti','Nella Completa le promo le propone Tonia'],v:"Le promozioni sono in primo piano e portano direttamente ai prodotti. Nella versione Completa le proposte nascono dall'analisi dell'intelligenza artificiale."},
+{t:'m',img:'m-ordini',ch:'Ordini e fatture',pk:'Base e Completa',h:'Ordini, fatture e scadenze',b:['Situazione pagamenti sempre visibile','Avviso sulle fatture scadute','Riordino in un tocco'],v:"Ogni cliente vede i propri ordini, le fatture, cosa resta da pagare e le scadenze, e può riordinare con un tocco."},
+{t:'m',img:'m-profilo',ch:'Area cliente',pk:'Completa',h:'Fido, livelli e fedeltà',b:['Acquisti dell’anno e andamento mensile','Fido utilizzato e condizioni di pagamento','Livelli e punti fedeltà'],v:"Nell'area personale il cliente trova acquisti, fido disponibile, condizioni di pagamento e livello fedeltà."},
+{t:'m',img:'m-portale',ch:'Portale fornitori',pk:'Completa',h:'I fornitori aggiornano da soli',b:['Catalogo e prezzi modificabili come un e-commerce','Import ed export CSV','Statistiche e ordini ricevuti da E28'],v:"Con il portale fornitori ogni partner aggiorna catalogo e prezzi in autonomia, anche da file CSV, e le modifiche arrivano subito nell'app."},
+{t:'d',img:'d-admin',ch:'Gestionale: panoramica',pk:'Base e Completa',v:"Il gestionale interno si apre con il codice riservato. La panoramica mostra fatturato, margini, ordini del giorno e le cose da fare adesso."},
+{t:'d',img:'d-admin-ordini',ch:'Ordini',pk:'Bacheca: Completa',v:"Gli ordini scorrono su una bacheca: ricevuti, in preparazione, in consegna e consegnati. Un clic per avanzare."},
+{t:'d',img:'d-admin-clienti',ch:'Clienti e CRM',pk:'CRM: Completa',v:"La sezione clienti segmenta automaticamente il portafoglio. Nella versione Completa registra visite, incontri e analizza il menu del cliente per proporre i prodotti giusti."},
+{t:'d',img:'d-admin-fornitori',ch:'Fornitori e acquisti',pk:'Margini e self-service: Completa',v:"Per ogni fornitore: acquisti, margine, consegne e stato del listino. La Completa aggiunge margini dettagliati e import automatico dei listini."},
+{t:'d',img:'d-admin-magazzino',ch:'Magazzino',pk:'Scorte e riordino: Completa',v:"Il magazzino segnala le scorte sotto la soglia minima. Nella Completa suggerisce anche il riordino al fornitore."},
+{t:'d',img:'d-admin-fatture',ch:'Fatture e contabilità',pk:'Fatture: Base · Contabilità: Completa',v:"Fatture e preventivi con QR-fattura svizzera e scadenzario. La Completa aggiunge prima nota, rendiconto IVA, riconciliazione bancaria e solleciti automatici."},
+{t:'d',img:'d-admin-marketing',ch:'Marketing e promo',pk:'Completa',v:"Il marketing propone campagne pronte, mese per mese, con target, canali e testo: basta approvarle e pubblicarle."},
+{t:'d',img:'d-admin-report',ch:'Report',pk:'Report su misura: Completa',v:"I report mostrano prodotti migliori, clienti migliori e raccomandazioni, e si inviano per email con un clic."},
+{t:'d',img:'d-admin-assistente',ch:'Tonia, assistente IA',pk:'Completa',v:"Tonia, l'assistente con intelligenza artificiale, risponde alle domande sui dati, prepara email, preventivi e promozioni, e organizza la giornata."},
+{t:'d',img:'d-admin-email',ch:'Email integrate',pk:'Completa',v:"La casella email di E28 è dentro il gestionale, con riepiloghi automatici e risposte suggerite."},
+{t:'d',img:'d-admin-calendario',ch:'Calendario',pk:'Completa',v:"Consegne, appuntamenti e scadenze sono in un calendario unico, collegato a Google Calendar."},
+{t:'d',img:'d-admin-prodotti',ch:'Prodotti e ricerche',pk:'Completa',v:"Infine, le ricerche dei clienti dicono cosa cercano e cosa manca a catalogo, per decidere cosa proporre ai fornitori."},
+{t:'o',ch:'Le due proposte',h:'Scegliete il livello giusto per E28',p:"Base CHF 2'690 + 369 al mese · Completa CHF 4'999 + 789 al mese",v:"Due proposte: Base, per partire subito, e Completa, per digitalizzare E28 a trecentosessanta gradi. Provate ora la preview live della piattaforma."}
+];
+S.forEach(s=>{const w=s.v.split(/\s+/).length;s.d=Math.max(6,w*.42+1.4)});
+const TOT=S.reduce((a,s)=>a+s.d,0);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const stage=$('stage');
+stage.innerHTML=S.map((s,i)=>{
+ const chip=`<div class="chip"><span>${esc(s.ch)}</span>${s.pk?`<span class="pk">${esc(s.pk)}</span>`:''}</div>`;
+ let body='';
+ if(s.t==='d')body=`<div class="lap"><div class="scr"><div><img class="zoom" src="img/${s.img}.webp" alt="${esc(s.ch)}" loading="${i<2?'eager':'lazy'}"></div></div><div class="base"></div></div>`;
+ else if(s.t==='m')body=`<div class="mob"><div class="mt rise"><h4>${esc(s.h)}</h4><ul>${s.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="ph"><div><img class="zoom" src="img/${s.img}.webp" alt="${esc(s.ch)}" loading="${i<3?'eager':'lazy'}"></div></div></div>`;
+ else body=`<div class="intro rise"><div class="plate"><img src="img/logo.webp" alt="Bizmart"></div><h4>${esc(s.h)}</h4><p>${esc(s.p)}</p></div>`;
+ return `<div class="sc" style="--d:${s.d}s">${s.t==='i'?'':chip}${body}<div class="sub"><span>${esc(s.v)}</span></div></div>`;
+}).join('')+`<div class="big"><b><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></b></div>`;
+$('bar').innerHTML=S.map(s=>`<i style="flex:${s.d}"><b></b></i>`).join('');
+$('chs').innerHTML=S.map((s,i)=>`<button data-i="${i}">${s.img?`<img src="img/${s.img}.webp" alt="" loading="lazy">`:`<span class="ib"><img src="img/bulb.webp" alt=""></span>`}${esc(s.ch)}</button>`).join('');
+const scs=[...stage.querySelectorAll('.sc')],fills=[...$('bar').querySelectorAll('b')],chb=[...$('chs').children],pw=stage.parentElement;
+let cur=0,t=0,playing=false,last=0,voice=true;
+const fmt=x=>{x=Math.floor(x);return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
+const speak=()=>{try{speechSynthesis.cancel();if(!voice||!playing)return;const u=new SpeechSynthesisUtterance(S[cur].v);u.lang='it-IT';const vs=speechSynthesis.getVoices().filter(v=>/^it/i.test(v.lang));if(vs.length)u.voice=vs.find(v=>/female|alice|elsa|federica|google/i.test(v.name))||vs[0];u.rate=1.02;speechSynthesis.speak(u)}catch(e){}};
+const show=(i,keep)=>{cur=(i+S.length)%S.length;if(!keep)t=0;scs.forEach((s,k)=>{s.classList.toggle('on',k===cur);s.querySelectorAll('.zoom,.rise').forEach(z=>{z.style.animation='none';z.offsetWidth;z.style.animation='';z.style.animationPlayState=(playing||z.classList.contains('rise'))?'running':'paused'})});chb.forEach((b,k)=>b.classList.toggle('on',k===cur));{const c=$('chs'),b=chb[cur];c.scrollTo({left:b.offsetLeft-c.clientWidth/2+b.clientWidth/2,behavior:'smooth'})}paint();speak()};
+const paint=()=>{fills.forEach((f,k)=>f.style.width=k<cur?'100%':k>cur?'0':(t/S[cur].d*100)+'%');const done=S.slice(0,cur).reduce((a,s)=>a+s.d,0)+t;$('tm').textContent=fmt(done)+' / '+fmt(TOT)};
+const setPlay=p=>{playing=p;pw.classList.toggle('play',p);$('bPlay').innerHTML=`<svg class="i"><use href="#${p?'pa':'pl'}"/></svg>`;$('bPlay').setAttribute('aria-label',p?'Pausa':'Riproduci');scs[cur].querySelectorAll('.zoom').forEach(z=>z.style.animationPlayState=p?'running':'paused');if(p){last=performance.now();speak();requestAnimationFrame(tick)}else{try{speechSynthesis.cancel()}catch(e){}}};
+const tick=now=>{if(!playing)return;t+=(now-last)/1000;last=now;if(t>=S[cur].d){if(cur===S.length-1){t=S[cur].d;paint();setPlay(false);return}show(cur+1)}paint();requestAnimationFrame(tick)};
+stage.addEventListener('click',()=>setPlay(!playing));
+$('bPlay').onclick=()=>setPlay(!playing);
+$('bPrev').onclick=()=>show(cur-1);$('bNext').onclick=()=>show(cur+1);
+chb.forEach(b=>b.onclick=()=>{show(+b.dataset.i);if(!playing)setPlay(true)});
+$('bar').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();let x=(e.clientX-r.left)/r.width*TOT;for(let k=0;k<S.length;k++){if(x<S[k].d){show(k);t=x;paint();break}x-=S[k].d}});
+$('bVoice').onclick=e=>{voice=!voice;e.currentTarget.setAttribute('aria-pressed',voice);if(!voice){try{speechSynthesis.cancel()}catch(x){}}else speak()};
+$('bFs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():pw.requestFullscreen().catch(()=>{})}catch(e){}};
+pw.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;if(e.key===' '&&pw.matches(':hover,:focus-within')){e.preventDefault();setPlay(!playing)}});
+show(0);setPlay(false);
+
+
+/* ---------- market ---------- */
+const MKP={b:{u:35000,m:600,us:"oltre CHF 32'000"},f:{u:83000,m:1035,us:"oltre CHF 78'000"}};
+const ck=(v,t)=>v===1?`<td class="y"><span class="k"><svg class="i ic y"><use href="#ok"/></svg>${esc(t||'Incluso')}</span></td>`:v===0?`<td class="n"><span class="k"><svg class="i ic n"><use href="#no"/></svg>Non incluso</span></td>`:`<td class="l"><span class="k"><svg class="i ic l"><use href="#hf"/></svg>${esc(v)}</span></td>`;
+const fc=v=>v===1?ck(1):typeof v==='string'?ck(1,v):ck(0);
+const MOD=[['App clienti e area cliente',"da CHF 25'000",'Catalogo, carrello, ordini e fatture',1],['Gestionale interno',"da CHF 25'000",'Ordini, fatture, clienti, giacenze',1],['Contabilità svizzera e IVA',"da CHF 10'000",0,1],['Tonia IA, Gmail e Calendar',"da CHF 13'000",0,1],['Marketing, promo e social',"da CHF 10'000",0,1],['Portale fornitori self-service',"da CHF 8'000",0,1]];
+$('mr').innerHTML=MOD.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td>${ck(r[2])}${ck(r[3])}</tr>`).join('')+`<tr><td><b>Setup Bizmart</b></td><td></td><td><b>${chf(P.b.setup)} una tantum</b></td><td><b>${chf(P.f.setup)} una tantum</b></td></tr><tr><td><b>Risparmio sullo sviluppo</b></td><td>rispetto ai prezzi minimi</td><td class="sv"><b>${MKP.b.us}</b></td><td class="sv"><b>${MKP.f.us}</b></td></tr>`;
+const MM=[['Manutenzione, aggiornamenti e sicurezza',"CHF 350 – 700",1,1],['Hosting, SSL e backup',"CHF 50 – 200",'Backup settimanale','Backup giornaliero'],['Software di contabilità (es. bexio)',"CHF 35 – 129",0,1],['Consulenza digitale e marketing',"CHF 600 – 800 (4 ore)",0,'4 ore al mese'],['Assistenza prioritaria e referente',"a ore, a parte",'Email, entro 2 giorni','WhatsApp e telefono, entro 4 ore']];
+$('mm').innerHTML=MM.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td>${ck(r[2])}${fc(r[3])}</tr>`).join('')+`<tr><td><b>Canone Bizmart</b></td><td></td><td><b>${chf(P.b.m)} al mese</b></td><td><b>${chf(P.f.m)} al mese</b></td></tr><tr><td><b>Risparmio mensile</b></td><td>rispetto ai prezzi minimi</td><td class="sv"><b>almeno ${chf(MKP.b.m-P.b.m)} al mese</b></td><td class="sv"><b>almeno ${chf(MKP.f.m-P.f.m)} al mese</b></td></tr>`;
+const S360=[['Sviluppo su misura','La piattaforma cresce con E28: 4 ore al mese di nuove funzioni incluse nella Completa.'],['Infrastruttura','Hosting, dominio app.event8.ch, SSL, backup e monitoraggio.'],['Contabilità e fiduciario','Piano dei conti, IVA e banca già pronti, con accesso dedicato al vostro fiduciario.'],['Marketing e social','Proposte promo dall\'IA, newsletter e calendario social in un solo posto.'],['Fornitori e listini','Portale self-service per i 7 partner e import automatico dei listini.'],['Formazione e assistenza','Formazione in sede, video guide e supporto su WhatsApp e telefono entro 4 ore.']];
+$('s360').innerHTML=S360.map(([a,b])=>`<div><b>${esc(a)}</b><p>${esc(b)}</p></div>`).join('');
+
+/* ---------- packages ---------- */
+const HL={b:['App clienti E28: catalogo dei 7 fornitori, carrello unico, storico ordini e fatture','Gestionale essenziale: elenco ordini, fatture con QR-fattura, anagrafica clienti, giacenze','Listini caricati da Bizmart, prezzi in CHF','2 utenti interni e cruscotto con fatturato e ordini','Hosting, SSL, backup settimanale e aggiornamenti di sicurezza','Supporto via email entro 2 giorni lavorativi'],
+f:['Tutto della Base, senza limiti di utenti e fornitori','Tonia, assistente IA: risponde sui dati, scrive email, preventivi e promo','Contabilità completa: prima nota, IVA per l\'AFC, banca, solleciti automatici','Marketing: promo proposte dall\'IA, newsletter e calendario social','CRM, preventivi, appuntamenti, portale fornitori, Gmail e Google Calendar','Supporto su WhatsApp e telefono entro 4 ore, referente dedicato, 4 ore al mese di nuove funzioni']};
+const NO={b:['Tonia e intelligenza artificiale','Contabilità, IVA e banca','Marketing, promo e social','CRM, preventivi e portale fornitori','Gmail, Calendar e automazioni'],f:[]};
+const WHO={b:'Per portare online catalogo, ordini e fatture, con le funzioni essenziali.',f:'Per digitalizzare E28 a 360 gradi, con supporto immediato e personalizzato.'};
+let sel='f';
+const pk=()=>{$('pk2').innerHTML=['b','f'].map(k=>`<article class="pkg ${k==='f'?'full':''} ${sel===k?'sel':''}">${k==='f'?'<span class="tag">Consigliata</span>':''}<h3>${P[k].n}</h3><p class="who">${WHO[k]}</p><div class="amt"><b>${chf(P[k].setup)}</b><span>una tantum</span><span class="m">+ ${chf(P[k].m)}</span><span>al mese</span></div><ul>${HL[k].map(x=>`<li><svg class="i"><use href="#ok"/></svg><span>${esc(x)}</span></li>`).join('')}</ul>${NO[k].length?`<h4>Non comprende</h4><ul class="no">${NO[k].map(x=>`<li><svg class="i"><use href="#no"/></svg><span>${esc(x)}</span></li>`).join('')}</ul>`:''}<p class="tot">Risparmio rispetto al mercato svizzero: <b>${MKP[k].us}</b> sullo sviluppo e <b>${chf(MKP[k].m-P[k].m)} al mese</b> sul servizio</p><button class="btn ${sel===k?'pri':''}" data-k="${k}">${sel===k?'Proposta selezionata':'Seleziona '+P[k].n}</button></article>`).join('');
+ $('pk2').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>pick(b.dataset.k))};
+
+/* ---------- matrix ---------- */
+const Y=1,N=0;
+const MX=[
+['App clienti',[
+['Catalogo multi-fornitore con ricerca',Y,Y],
+['Preferiti, filtri avanzati e ordine rapido',N,Y],
+['Carrello unico e riordino',Y,Y],
+['Storico ordini e fatture per il cliente',Y,Y],
+['Promozioni in app','Banner fissi, aggiornati da Bizmart','Promo a tempo e per cliente, gestite da E28'],
+['Notifiche push e tracking della consegna',N,Y],
+['Area cliente con fido, livelli e punti fedeltà',N,Y],
+['Portale fornitori self-service',N,Y],
+['Biglietto digitale con QR',N,Y],
+['Valute','Solo CHF','CHF ed EUR'],
+['Marchio E28 e dominio app.event8.ch',Y,Y]]],
+['Vendite',[
+['Gestione ordini','Elenco ordini con stato','Bacheca con stati automatici e avvisi al cliente'],
+['Fatture con QR-fattura svizzera',Y,Y],
+['Preventivi',N,Y],
+['Clienti','Anagrafica e storico','CRM: visite, incontri, segmenti, analisi menu'],
+['Appuntamenti con i clienti',N,Y]]],
+['Acquisti e magazzino',[
+['Fornitori e listini','7 fornitori, listini caricati da Bizmart','Illimitati, import automatico e aggiornamento self-service'],
+['Magazzino','Giacenze aggiornate a mano','Scorte minime, riordino suggerito, lotti e scadenze'],
+['Margini per fornitore e prodotto',N,Y],
+['Ricerche dei clienti e prodotti mancanti',N,Y]]],
+['Contabilità',[
+['Scadenzario incassi',Y,Y],
+['Solleciti di pagamento','Manuali','Automatici via email'],
+['Prima nota e piano dei conti PMI svizzero',N,Y],
+['Rendiconto IVA (8,1% e 2,6%) per l\'AFC',N,Y],
+['Riconciliazione bancaria (file camt.053)',N,Y],
+['Fiduciario','Export CSV','Export e accesso dedicato']]],
+['Marketing e social',[
+['Campagne promo proposte dall\'IA',N,Y],
+['Newsletter ed email ai clienti',N,Y],
+['Calendario dei post social',N,Y]]],
+['IA e integrazioni',[
+['Tonia, assistente con intelligenza artificiale',N,Y],
+['Casella Gmail integrata',N,Y],
+['Google Calendar integrato',N,Y],
+['Automazioni (promemoria, riordini, report)',N,Y],
+['Report','Cruscotto con fatturato e ordini','Report su misura, analisi prodotto, invio automatico']]],
+['Servizio Bizmart',[
+['Utenti interni','2','Illimitati'],
+['Supporto','Email, entro 2 giorni lavorativi','WhatsApp e telefono, entro 4 ore lavorative'],
+['Referente dedicato',N,Y],
+['Nuove funzioni incluse nel canone',N,'4 ore al mese'],
+['Aggiornamenti','Sicurezza e correzioni','Sicurezza, correzioni e nuove versioni'],
+['Backup','Settimanale','Giornaliero'],
+['Formazione','1 ora online','Mezza giornata in sede e video guide'],
+['Migrazione dati','Import Excel di clienti e prodotti','Migrazione completa con storico e listini'],
+['Disponibilità garantita','99%','99,5%']]]];
+let diff=false;
+const bc=v=>v===Y?ck(1):v===N?ck(0):ck(v);
+$('sb').innerHTML=MX.map(([g,rows])=>{const n=rows.length,y=rows.filter(r=>r[1]===Y).length,l=rows.filter(r=>typeof r[1]==='string').length;return `<div><h3>${esc(g)}</h3><p><span>Base</span><b>${y} di ${n} complete${l?`, ${l} ridotte`:''}</b></p><div class="bt"><i class="y" style="width:${y/n*100}%"></i><i class="l" style="width:${l/n*100}%"></i></div><p><span>Completa</span><b>${n} di ${n} complete</b></p><div class="bt"><i class="y" style="width:100%"></i></div></div>`}).join('');
+const mx=()=>{$('mx').innerHTML=MX.map(([g,rows])=>{const r=rows.filter(x=>!diff||x[1]!==Y);return r.length?`<tr class="g"><td colspan="3">${esc(g)}</td></tr>`+r.map(x=>`<tr><td>${esc(x[0])}</td>${bc(x[1])}${fc(x[2])}</tr>`).join(''):''}).join('');
+ $('fAll').setAttribute('aria-pressed',!diff);$('fDiff').setAttribute('aria-pressed',diff)};
+$('fAll').onclick=()=>{diff=false;mx()};$('fDiff').onclick=()=>{diff=true;mx()};
+
+/* ---------- configurator ---------- */
+const OP=[
+{id:'app',n:'App nativa iOS e Android negli store',d:'Pubblicazione su App Store e Google Play con il marchio E28',u:1900,m:59},
+{id:'web',n:'Sito vetrina E28 collegato al catalogo',d:'Sito pubblico con prodotti e promo sempre aggiornati',u:1490,m:29},
+{id:'soc',n:'Gestione contenuti social',d:'8 post al mese preparati e pubblicati da Bizmart',u:0,m:450},
+{id:'usr',n:'5 utenti interni aggiuntivi',d:'Solo per la Base, che include 2 utenti',u:0,m:95,only:'b'},
+{id:'trn',n:'Formazione extra in sede',d:'Mezza giornata per il personale di E28',u:390,m:0}];
+const on=new Set();
+const opts=()=>{$('opts').innerHTML=OP.filter(o=>!o.only||o.only===sel).map(o=>`<label class="opt"><input type="checkbox" id="o-${o.id}" ${on.has(o.id)?'checked':''}><span><b>${esc(o.n)}</b><small>${esc(o.d)}</small></span><em>${o.u?chf(o.u):''}${o.u&&o.m?' + ':''}${o.m?chf(o.m)+'/mese':''}</em></label>`).join('');
+ OP.forEach(o=>{const c=$('o-'+o.id);if(c)c.onchange=()=>{c.checked?on.add(o.id):on.delete(o.id);calc()}})};
+const totals=k=>{const os=OP.filter(o=>on.has(o.id)&&(!o.only||o.only===k));const h=+$('hrs').value*110;const ou=os.reduce((a,o)=>a+o.u,0)+h,om=os.reduce((a,o)=>a+o.m,0);return{setup:P[k].setup,can:P[k].m*24,opt:ou+om*24,u:P[k].setup+ou,m:P[k].m+om,tot:P[k].setup+ou+(P[k].m+om)*24}};
+const calc=()=>{const r=totals(sel);$('sT').textContent='Proposta '+P[sel].n;$('sU').textContent=chf(r.u);$('sM').textContent=chf(r.m);$('hrsV').textContent=$('hrs').value;
+ const pc=Math.floor((1-P[sel].m/MKP[sel].m)*100);$('sav').innerHTML=`<p>Il vostro risparmio rispetto al mercato svizzero</p><b>${MKP[sel].us}</b><span>sullo sviluppo (oltre il 90%)</span><b>${chf(MKP[sel].m-P[sel].m)} al mese</b><span>sul servizio (${pc}% in meno)</span>`;const sm=MKP[sel].m-P[sel].m;$('kpM').textContent=`almeno ${chf(sm)} al mese`;$('kpMs').textContent=`il ${pc}% in meno con la proposta ${P[sel].n}, rispetto a cinque fornitori separati`;$('kpU').textContent=MKP[sel].us;$('kpUs').textContent=`oltre il 90% in meno con la proposta ${P[sel].n}, rispetto ai prezzi minimi di mercato`;
+ preview();save()};
+$('hrs').oninput=calc;
+$('cBase').onclick=()=>pick('b');$('cFull').onclick=()=>pick('f');
+
+/* ---------- timeline ---------- */
+const TL={b:[['Kick-off e analisi','Obiettivi, dati, accessi',0,.5],['Import dati','Clienti, prodotti e listini dei 7 fornitori',.5,1.5],['Configurazione','Marchio E28, catalogo, fatture',1.5,2.5],['Test e formazione','Prove con utenti reali, 1 ora online',2.5,3.5],['Go-live','Pubblicazione su app.event8.ch',3.5,4]],
+f:[['Kick-off e analisi','Incontro in sede, processi e dati',0,1],['Migrazione dati e listini','Clienti, prodotti, fornitori, storico',1,3],['Contabilità e integrazioni','Piano dei conti, IVA, banca, Gmail, Calendar',2,5],['IA, marketing e automazioni','Tonia, promo, social, flussi',3,6],['Test e formazione','Mezza giornata in sede e video guide',5.5,7.5],['Go-live','Pubblicazione e affiancamento',7.5,8]]};
+const tl=()=>{const W=sel==='b'?4:8;$('wkT').textContent=sel==='b'?'3-4':'6-8';
+ $('tl').innerHTML=TL[sel].map(([n,d,a,b])=>`<div class="st"><div><h3>${esc(n)}</h3><small>${esc(d)}</small></div><div class="trk"><i style="left:${a/W*100}%;width:${(b-a)/W*100}%">${b-a>=1?'sett. '+(Math.floor(a)+1)+(Math.ceil(b)>Math.floor(a)+1?'-'+Math.ceil(b):''):''}</i></div></div>`).join('')+`<div class="wk"><span></span><div>${Array.from({length:W+1},(_,i)=>`<span>${i===0?'Firma':'sett. '+i}</span>`).join('')}</div></div>`};
+
+/* ---------- terms ---------- */
+const TR=[
+['Prezzi','In franchi svizzeri (CHF), IVA esclusa. L\'IVA all\'8,1% viene aggiunta in fattura se dovuta.'],
+['Setup una tantum','50% alla firma, 50% al go-live. Pagamento a 20 giorni data fattura.'],
+['Canone mensile','Fatturato mensilmente in anticipo, a partire dal go-live. Include hosting, backup, aggiornamenti, supporto e le ore di evoluzione indicate.'],
+['Durata minima','24 mesi dal go-live. Poi rinnovo tacito di 12 mesi in 12 mesi, con disdetta scritta 3 mesi prima della scadenza.'],
+['Passaggio da Base a Completa','Possibile in ogni momento: si paga la differenza di setup (CHF 2\'309) e il nuovo canone, senza far ripartire la durata minima.'],
+['Proprietà dei dati','I dati di clienti, fornitori e contabilità restano di EVENT8 Sagl, con export completo su richiesta in ogni momento.'],
+['Protezione dei dati','Trattamento conforme alla Legge federale sulla protezione dei dati (nLPD). Accessi personali e registro delle attività.'],
+['Costi di terzi','Non inclusi, se non indicato: account Google Workspace, licenze store Apple e Google, invii SMS e consumi IA oltre l\'uso normale.'],
+['Validità dell\'offerta','30 giorni, fino al 14 gennaio 2027.'],
+['Diritto applicabile','Diritto svizzero. Foro competente: Lugano.']];
+$('terms').innerHTML=TR.map(([a,b])=>`<div><b>${esc(a)}</b><p>${esc(b)}</p></div>`).join('');
+
+/* ---------- pick ---------- */
+function pick(k){sel=k;on.forEach(id=>{const o=OP.find(x=>x.id===id);if(o.only&&o.only!==k)on.delete(id)});$('cBase').setAttribute('aria-pressed',k==='b');$('cFull').setAttribute('aria-pressed',k==='f');document.querySelectorAll('.pq').forEach((p,i)=>p.classList.toggle('on',(i===0)===(k==='b')));$((k==='b'?'aPb':'aPf')).checked=true;pk();opts();tl();calc()}
+
+/* ---------- acceptance ---------- */
+const cv=$('sig'),cx=cv.getContext('2d');let drawing=false,signed=false;
+const fit=()=>{const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;const img=signed?cv.toDataURL():null;cv.width=r.width*d;cv.height=r.height*d;cx.scale(d,d);cx.lineWidth=2.4;cx.lineCap='round';cx.strokeStyle='#151a2b';if(img){const im=new Image();im.onload=()=>cx.drawImage(im,0,0,r.width,r.height);im.src=img}};
+const sizeObs=new ResizeObserver(fit);sizeObs.observe(cv);
+const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener('pointerdown',e=>{drawing=true;cv.setPointerCapture(e.pointerId);const[x,y]=pt(e);cx.beginPath();cx.moveTo(x,y)});
+cv.addEventListener('pointermove',e=>{if(!drawing)return;const[x,y]=pt(e);cx.lineTo(x,y);cx.stroke();signed=true});
+cv.addEventListener('pointerup',()=>drawing=false);
+$('sigC').onclick=()=>{cx.clearRect(0,0,cv.width,cv.height);signed=false};
+const d=new Date();$('aD').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+document.querySelectorAll('input[name=aP]').forEach(r=>r.onchange=()=>pick(r.value));
+const txt=()=>{const r=totals(sel),os=OP.filter(o=>on.has(o.id)&&(!o.only||o.only===sel)),h=+$('hrs').value;const [y,m,g]=$('aD').value.split('-');
+ return `Conferma d'ordine – Preventivo BZ-2026-E8-01 (Bizmart Digital Solution)\n\nCliente: EVENT8 Sagl\nFirmatario: ${$('aN').value}, ${$('aR').value}\nData: ${g}.${m}.${y}\n\nProposta scelta: ${P[sel].n}\nSetup una tantum: ${chf(P[sel].setup)}\nCanone mensile: ${chf(P[sel].m)}\n${os.length?'Opzioni: '+os.map(o=>o.n).join('; ')+'\n':''}${h?'Ore di sviluppo extra: '+h+' (CHF 110/ora)\n':''}\nImporto una tantum: ${chf(r.u)}\nImporto mensile: ${chf(r.m)}\n\nPrezzi IVA esclusa. Durata minima 24 mesi dal go-live. Condizioni come da preventivo.`};
+const preview=()=>{if(!$('aOut').dataset.done)$('aPrev').innerHTML=`<pre>${esc(txt())}</pre>`};
+$('fAcc').addEventListener('submit',e=>{e.preventDefault();const er=$('aErr');
+ if(!$('aN').value.trim()){er.textContent='Inserite il nome del firmatario.';return}
+ if(!signed){er.textContent='Manca la firma nello spazio dedicato.';return}
+ if(!$('aOk').checked){er.textContent='Confermate di accettare le condizioni.';return}
+ er.textContent='';const t=txt();$('aOut').dataset.done='1';
+ $('aOut').innerHTML=`<div class="out"><h3 style="margin-bottom:10px">Conferma pronta</h3><pre>${esc(t)}</pre><p class="hint">Firma</p><img src="${cv.toDataURL()}" alt="Firma"><div class="hbtn"><button class="btn pri" id="cp">Copia il testo</button></div><p class="hint" id="cpm">Incollatelo in una email o su WhatsApp e inviatelo a Bizmart insieme a uno screenshot della firma.</p></div>`;
+ $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(t);$('cpm').textContent='Testo copiato.'}catch(x){$('cpm').textContent='Copia non riuscita: selezionate il testo e copiatelo a mano.'}}});
+['aN','aR','aD'].forEach(id=>$(id).addEventListener('input',()=>{preview();save()}));
+
+/* ---------- memory ---------- */
+function save(){try{localStorage.setItem('bz-e8',JSON.stringify({sel,on:[...on],h:$('hrs').value,n:$('aN').value,r:$('aR').value}))}catch(e){}}
+let st={};try{st=JSON.parse(localStorage.getItem('bz-e8')||'{}')}catch(e){}
+(st.on||[]).forEach(x=>on.add(x));if(st.h)$('hrs').value=st.h;if(st.n)$('aN').value=st.n;if(st.r)$('aR').value=st.r;
+mx();pick(st.sel==='b'?'b':'f');
+}
+</script>
+</body>
+</html>
